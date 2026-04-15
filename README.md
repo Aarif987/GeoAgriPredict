@@ -25,34 +25,7 @@ This project uses soil and environmental parameters such as Nitrogen (N), Phosph
 
 ---
 
-## 📁 Project Structure
 
-
-GeoAgriPredict/
-│
-├── backend/
-│ ├── app.py
-│ ├── train_models.py
-│ ├── evaluate_model.py
-│
-├── frontend/
-│ ├── index.html
-│ ├── script.js
-│ ├── style.css
-│
-├── data/
-│ └── crop_recommendation.csv
-│
-├── model/
-│ ├── crop_model.pkl
-│ ├── yield_model.pkl
-│
-├── requirements.txt
-├── README.md
-└── .gitignore
-
-
----
 
 ## ⚙️ How It Works
 
