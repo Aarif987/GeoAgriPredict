@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Crop Recommendation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="app-header">
+            <h1>GeoAgriPredict</h1>
+            <p>An Intelligent Crop Recommendation System using Machine Learning to Empower Farmers</p>
+
+            <div class="stepper">
+                <div class="step-container">
+                    <div class="step-circle" id="step-circle-1">1</div>
+                    <div class="step-line" id="step-line-1"></div>
+                </div>
+                <div class="step-container">
+                    <div class="step-circle" id="step-circle-2">2</div>
+                    <div class="step-line" id="step-line-2"></div>
+                </div>
+                <div class="step-container">
+                    <div class="step-circle" id="step-circle-3">3</div>
+                </div>
+            </div>
+             <div class="stepper-labels">
+                <div class="label-item">Soil Data</div>
+                <div class="label-item">Farm Details</div>
+                <div class="label-item">Results</div>
+            </div>
+        </header>
+
+        <main>
+            <section id="step-1" class="step-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Crop Recommendation Assistant</h2>
+                        <p>Enter your farm's soil and climate details to begin.</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="input-grid six-cols">
+                             <div class="input-group">
+                                <label for="soilPh">Soil pH Level</label>
+                                <input id="soilPh" type="number" placeholder="e.g., 6.5" step="0.1" min="0" max="14">
+                            </div>
+                            <div class="input-group">
+                                <label for="nitrogen">Nitrogen (N) kg/ha</label>
+                                <input id="nitrogen" type="number" placeholder="e.g., 120" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="phosphorus">Phosphorus (P) kg/ha</label>
+                                <input id="phosphorus" type="number" placeholder="e.g., 60" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="potassium">Potassium (K) kg/ha</label>
+                                <input id="potassium" type="number" placeholder="e.g., 40" min="0">
+                            </div>
+                             <div class="input-group">
+                                <label for="rainfall">Annual Rainfall (mm)</label>
+                                <input id="rainfall" type="number" placeholder="e.g., 1200" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="temperature">Avg. Temperature (°C)</label>
+                                <input id="temperature" type="number" placeholder="e.g., 28" min="0">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="button" id="next-to-step-2">Next: Farm Details</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="step-2" class="step-content hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Farm & Market Details</h2>
+                        <p>Provide information about your farm's location and practices.</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="input-grid six-cols">
+                             <div class="input-group">
+                                <label for="location">Location/Region</label>
+                                <input id="location" placeholder="e.g., Punjab, Maharashtra">
+                            </div>
+                            <div class="input-group">
+                                <label for="season">Planting Season</label>
+                                <select id="season">
+                                    <option value="">Select season</option>
+                                    <option value="Kharif">Kharif</option>
+                                    <option value="Rabi">Rabi</option>
+                                    <option value="Zaid">Zaid</option>
+                                    <option value="Whole Year">Whole Year</option>
+                                </select>
+                            </div>
+                             <div class="input-group">
+                                <label for="humidity">Average Humidity (%)</label>
+                                <input id="humidity" type="number" placeholder="e.g., 75" min="0" max="100">
+                            </div>
+                            <div class="input-group">
+                                <label for="area">Area (hectares)</label>
+                                <input id="area" type="number" placeholder="e.g., 5" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="fertilizer">Fertilizer (kg/ha)</label>
+                                <input id="fertilizer" type="number" placeholder="e.g., 70000" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="pesticide">Pesticide (liters/ha)</label>
+                                <input id="pesticide" type="number" placeholder="e.g., 2" min="0">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer space-between">
+                        <button class="button-outline" id="back-to-step-1">Back</button>
+                        <button class="button" id="submit-button">
+                            <span class="button-text">Get Recommendations</span>
+                            <div class="loader hidden"></div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="step-3" class="step-content hidden">
+                <div class="step-3-grid">
+                    <div class="results-container" id="results-container">
+                        </div>
+                    <div class="card insights-card">
+                        <div class="card-header">
+                            <h2>Additional Insights</h2>
+                        </div>
+                        <div class="card-content">
+                            <div class="input-grid two-cols">
+                                <div>
+                                    <h4>Soil Improvement Tips</h4>
+                                    <ul>
+                                        <li>• Consider adding organic matter to improve soil structure.</li>
+                                        <li>• Get a Soil Health Card every 2-3 years.</li>
+                                        <li>• Use lime or gypsum to maintain optimal pH.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4>Resource Management</h4>
+                                    <ul>
+                                        <li>• Check PM-KUSUM scheme for solar pump subsidies.</li>
+                                        <li>• Consider crop rotation to maintain soil health.</li>
+                                        <li>• Monitor IMD weather forecasts for planting.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> <div class="card-footer space-between">
+                    <button class="button-outline" id="adjust-inputs-button">Adjust Inputs</button>
+                    <button class="button" id="new-analysis-button">New Analysis</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>This tool provides AI-powered recommendations based on agricultural best practices.</p>
+            <p>Results are estimates - always consult with local agricultural experts (Krishi Vigyan Kendra) before making decisions.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

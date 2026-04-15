@@ -1,0 +1,377 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Global Variables */
+:root {
+    --primary-green: #2c5e1a;
+    --light-green: #4CAF50;
+    --background-color: #f8f9fa;
+    --card-background: #ffffff;
+    --text-color: #333;
+    --muted-text: #6c757d;
+    --border-color: #dee2e6;
+    --green-bg: #e8f5e9;
+}
+
+/* Base Styles */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    margin: 0;
+    padding: 1rem;
+    min-height: 100vh;
+    background-image: url("https://images.pexels.com/photos/440731/pexels-photo-440731.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Keeps background fixed */
+}
+
+/* Main Layout Container */
+.app-container {
+    margin: 1rem 1%; /* 1% margin on left/right */
+    background: rgba(255, 255, 255, 0.4); /* Frosted glass effect */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Header Styles */
+.app-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.app-header h1 {
+    font-size: 2.2rem;
+    color: var(--primary-green);
+    margin-bottom: 0.25rem;
+}
+.app-header p {
+    font-size: 1rem;
+    color: var(--primary-green);
+    margin-top: 0;
+}
+
+/* Stepper Navigation */
+.stepper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1.5rem 0 0.5rem 0;
+}
+.step-container {
+    display: flex;
+    align-items: center;
+}
+.step-circle {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+    color: var(--muted-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+.step-line {
+    width: 6rem;
+    height: 2px;
+    background-color: #e0e0e0;
+    transition: background-color 0.3s;
+}
+.step-circle.active {
+    background-color: var(--light-green);
+    color: white;
+}
+.step-line.active {
+    background-color: var(--light-green);
+}
+
+.stepper-labels {
+    display: flex;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--muted-text);
+}
+.stepper-labels .label-item {
+    width: 8.5rem;
+    text-align: center;
+}
+
+/* Card Base Styles */
+.card {
+    background: var(--card-background);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+.card-header {
+    padding: 1rem;
+}
+.card-header h2 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.25rem;
+}
+.card-header p {
+    margin: 0;
+    color: var(--muted-text);
+    font-size: 0.9rem;
+}
+.card-content {
+    padding: 1.5rem;
+}
+.card-footer {
+    padding: 0.75rem 1.5rem;
+    background-color: #fcfcfc;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+}
+.card-footer.space-between {
+    justify-content: space-between;
+}
+
+/* Input Grid Styles (General & Specific Layouts) */
+.input-grid {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 0;
+}
+
+/* 6-column layout for input fields */
+.input-grid.six-cols {
+    grid-template-columns: repeat(6, 1fr);
+}
+
+/* 2-column layout used inside insights card */
+.input-grid.two-cols {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* Individual input field styling */
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+.input-group label {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    font-size: 0.85rem;
+}
+.input-group input,
+.input-group select,
+.input-group textarea {
+    padding: 0.6rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+}
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+    outline: none;
+    border-color: var(--light-green);
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+}
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Step 3 Specific Layout (Results Page) */
+.step-3-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* 1/3 width for results, 2/3 for insights */
+    gap: 1.5rem;
+    align-items: stretch; /* Make grid items equal height */
+    margin-bottom: 1rem;
+}
+
+.step-3-grid .results-container {
+    grid-column: 1 / 2;
+    margin-bottom: 0;
+    display: flex; /* Allow child card to stretch */
+}
+
+.step-3-grid .insights-card {
+    grid-column: 2 / 3;
+    margin-bottom: 0;
+    display: flex; /* Allow child content to stretch */
+    flex-direction: column;
+}
+
+/* Styling for the result card to fill its container */
+.step-3-grid .result-card {
+    margin-bottom: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Allow card to grow vertically */
+}
+.step-3-grid .result-card .card-header {
+     padding: 1rem;
+     padding-bottom: 0.5rem;
+}
+.step-3-grid .result-card .card-header h3 {
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+    color: var(--primary-green);
+}
+.step-3-grid .result-card .card-content {
+    padding: 1rem 1.5rem;
+    padding-bottom: 1rem;
+    flex-grow: 1; /* Allow content area to expand */
+}
+
+/* Allow insights content area to expand vertically */
+.step-3-grid .insights-card .card-content {
+    flex-grow: 1;
+}
+
+/* Button Styles */
+.button, .button-outline {
+    padding: 0.6rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.button {
+    color: white;
+    background: linear-gradient(90deg, var(--light-green), var(--primary-green));
+}
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.button-outline {
+    color: var(--primary-green);
+    background: transparent;
+    border: 1px solid var(--primary-green);
+}
+.button-outline:hover {
+    background: var(--green-bg);
+}
+
+/* Result Card Content Styles */
+.result-card .card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.result-card .card-footer {
+    padding-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--muted-text);
+}
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+.result-item span:first-child {
+    color: var(--muted-text);
+}
+.result-item span:last-child {
+    font-weight: 500;
+}
+
+/* Insights Card Content Styles */
+.insights-card ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted-text);
+}
+.insights-card h4 {
+    margin-top: 0;
+}
+.insights-card .card-header h2 {
+    margin-bottom: 0; /* Remove space below header */
+}
+.insights-card .card-content {
+    padding-top: 0.5rem; /* Reduce space above content */
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+.loader {
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Footer */
+footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-color);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1200px) and (min-width: 769px) {
+    /* Adjust 6-column grid to 3 columns on medium screens */
+    .input-grid.six-cols {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    /* Adjust container and header for small screens */
+    .app-container {
+        padding: 1rem;
+        margin: 1rem;
+    }
+    .app-header h1 {
+        font-size: 2rem;
+    }
+    .stepper-labels .label-item {
+        width: 6rem;
+        font-size: 0.7rem;
+    }
+    .step-line {
+        width: 4rem;
+    }
+    /* Stack all grids into a single column */
+    .input-grid.six-cols,
+    .input-grid.two-cols {
+        grid-template-columns: 1fr;
+    }
+    /* Stack Step 3 items on small screens */
+    .step-3-grid {
+        grid-template-columns: 1fr;
+    }
+    .step-3-grid .insights-card {
+        grid-column: auto;
+    }
+    /* Stack insights content */
+    .insights-card .input-grid.two-cols {
+        grid-template-columns: 1fr;
+    }
+}
